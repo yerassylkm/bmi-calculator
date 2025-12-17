@@ -1,0 +1,104 @@
+/* public/styles.css */
+body {
+    font-family: sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: sans-serif;
+    
+    /* 1. Укажите путь к изображению. Путь относительно папки public */
+    background-image: url('background.jpg'); 
+    
+    /* 2. Настройте, как изображение должно отображаться */
+    background-size: cover;       /* Масштабирует изображение так, чтобы оно покрывало всю область */
+    background-repeat: no-repeat; /* Запрещает повторение изображения */
+    background-attachment: fixed; /* Фиксирует изображение, чтобы оно не прокручивалось */
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    text-align: center;
+}
+
+/* Стилизация полей ввода и кнопок [cite: 26] */
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 20px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 14px 20px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Цветовое кодирование результатов (Requirement 5) */
+.result-box.normal-weight {
+    background-color: #e6ffe6; /* Светло-зеленый */
+    border-left: 5px solid green; /* Зеленый для "Normal" [cite: 28] */
+}
+
+.result-box.overweight {
+    background-color: #fffacd; /* Светло-желтый */
+    border-left: 5px solid yellow; /* Желтый для "Overweight" [cite: 28] */
+}
+
+.result-box.obese {
+    background-color: #ffe0e6; /* Светло-красный */
+    border-left: 5px solid red; /* Красный для "Obese" [cite: 29] */
+}
+
+.result-box.underweight {
+    background-color: #e0f7fa; /* Светло-голубой */
+    border-left: 5px solid blue;
+}
+
+/* public/styles.css (добавьте или измените) */
+
+/* Общий стиль для всех слайдеров */
+input[type="range"] {
+    width: 100%;
+    margin: 10px 0 25px 0;
+    -webkit-appearance: none; /* Сброс стандартных стилей браузера */
+    height: 10px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    border-radius: 5px;
+}
+
+/* Изменение внешнего вида ползунка */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%; 
+    background: #4CAF50; /* Зеленый, как кнопка */
+    cursor: pointer;
+}

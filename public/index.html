@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculate Your BMI</h1>
+        <form action="/calculate-bmi" method="POST">
+            
+            <label for="weight">Weight (kg): <span id="weight-value">70</span> kg</label>
+            <input type="range" 
+                   id="weight" 
+                   name="weight" 
+                   min="30"     max="150"    value="70"   step="0.5"   oninput="updateValue('weight', this.value)">
+
+            <label for="height">Height (m): <span id="height-value">1.75</span> m</label>
+            <input type="range" 
+                   id="height" 
+                   name="height" 
+                   min="1.0"    max="2.2"    value="1.75" 
+                   step="0.01"  oninput="updateValue('height', this.value)">
+
+            <button type="submit">Calculate BMI</button>
+        </form>
+        <div id="result"></div> 
+    </div>
+    
+    <script>
+        // Функция, которая обновляет текст рядом со слайдером
+        function updateValue(id, value) {
+            document.getElementById(id + '-value').textContent = value;
+        }
+    </script>
+</body>
+</html>
