@@ -8,31 +8,68 @@
 <body>
     <div class="container">
         <h1>Calculate Your BMI</h1>
-        <form action="/calculate-bmi" method="POST">
-            
-            <label for="weight">Weight (kg): <span id="weight-value">70</span> kg</label>
-            <input type="range" 
-                   id="weight" 
-                   name="weight" 
-                   min="30"     max="150"    value="70"   step="0.5"   oninput="updateValue('weight', this.value)">
+        
+        <div class="silhouette-container">
+    <svg id="human-svg" viewBox="0 0 100 200" width="100" height="200">
+        <path id="human-path" d="M50,20 c5.5,0,10-4.5,10-10s-4.5-10-10-10s-10,4.5-10,10S44.5,20,50,20z M70,70 c0-11-9-20-20-20s-20,9-20,20v50h10v60h20v-60h10V70z" fill="#3f51b5" />
+    </svg>
+</div>
 
-            <label for="height">Height (m): <span id="height-value">1.75</span> m</label>
-            <input type="range" 
-                   id="height" 
-                   name="height" 
-                   min="1.0"    max="2.2"    value="1.75" 
-                   step="0.01"  oninput="updateValue('height', this.value)">
+        <form action="/calculate-bmi" method="POST">
+            <div class="input-group">
+                <label for="weight">Weight (kg):</label>
+                <div class="dual-input">
+                    <input type="range" id="weight-range" min="30" max="150" value="70" step="0.5" 
+                           oninput="syncInput('weight', this.value)">
+                    <input type="number" id="weight-number" name="weight" min="30" max="150" value="70" step="0.5"
+                           oninput="syncInput('weight', this.value)">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="height">Height (m):</label>
+                <div class="dual-input">
+                    <input type="range" id="height-range" min="1.0" max="2.2" value="1.75" step="0.01" 
+                           oninput="syncInput('height', this.value)">
+                    <input type="number" id="height-number" name="height" min="1.0" max="2.2" value="1.75" step="0.01"
+                           oninput="syncInput('height', this.value)">
+                </div>
+            </div>
 
             <button type="submit">Calculate BMI</button>
         </form>
-        <div id="result"></div> 
     </div>
-    
+
     <script>
-        // Функция, которая обновляет текст рядом со слайдером
-        function updateValue(id, value) {
-            document.getElementById(id + '-value').textContent = value;
-        }
-    </script>
+    function syncInput(type, value) {
+        // Синхронизация полей
+        document.getElementById(type + '-range').value = value;
+        document.getElementById(type + '-number').value = value;
+
+        // Получаем оба значения для расчета пропорций
+        const h = parseFloat(document.getElementById('height-number').value);
+        const w = parseFloat(document.getElementById('weight-number').value);
+        
+        const svg = document.getElementById('human-svg');
+
+        // Логика изменения масштаба силуэта
+        // 1.75м и 70кг — это базовые точки (масштаб 1:1)
+        const heightScale = h / 1.75; 
+        const weightScale = w / 70;
+
+        // Ограничиваем расширение, чтобы человек не стал слишком широким или узким
+        const finalWeightScale = Math.min(Math.max(weightScale, 0.6), 1.6);
+
+        // Применяем трансформацию: scale(ширина, высота)
+        // origin: bottom - чтобы человек "рос" от земли вверх
+        svg.style.transform = `scale(${finalWeightScale}, ${heightScale})`;
+        svg.style.transformOrigin = "bottom center";
+    }
+
+    window.onload = () => {
+        syncInput('weight', 70);
+        syncInput('height', 1.75);
+    };
+</script>
 </body>
 </html>
