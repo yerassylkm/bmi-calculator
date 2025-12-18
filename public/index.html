@@ -42,26 +42,19 @@
 
     <script>
     function syncInput(type, value) {
-        // Синхронизация полей
         document.getElementById(type + '-range').value = value;
         document.getElementById(type + '-number').value = value;
 
-        // Получаем оба значения для расчета пропорций
         const h = parseFloat(document.getElementById('height-number').value);
         const w = parseFloat(document.getElementById('weight-number').value);
         
         const svg = document.getElementById('human-svg');
 
-        // Логика изменения масштаба силуэта
-        // 1.75м и 70кг — это базовые точки (масштаб 1:1)
         const heightScale = h / 1.75; 
         const weightScale = w / 70;
 
-        // Ограничиваем расширение, чтобы человек не стал слишком широким или узким
         const finalWeightScale = Math.min(Math.max(weightScale, 0.6), 1.6);
 
-        // Применяем трансформацию: scale(ширина, высота)
-        // origin: bottom - чтобы человек "рос" от земли вверх
         svg.style.transform = `scale(${finalWeightScale}, ${heightScale})`;
         svg.style.transformOrigin = "bottom center";
     }
